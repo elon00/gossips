@@ -1,12 +1,9 @@
+-- Grounded in gossips (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def gossipsUnitCostWei : Nat := 100000
+def gossipsMaxCap : Nat := 10000
+def gossipsDecimals : Nat := 18
+inductive GossipsErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
